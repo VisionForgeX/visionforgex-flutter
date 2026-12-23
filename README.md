@@ -4,6 +4,26 @@ Ads for Flutter apps monetized with [VisionForgeX](https://apps.visionforgex.com
 Exchange) through your VisionForgeX account. A thin plugin over the native VisionForgeX SDKs; **every decision**
 (pacing, floors, refresh, preloading, consent, experiments) is made on the platform and changes without an app update.
 
+## The ad-free pass (1.1.0)
+
+When VisionForgeX switches it on for the app, users are offered a break from ads: watch a short video, or buy "remove
+ads". The offer, its timing and words come from VisionForgeX. Buying needs the app's own billing (for example the
+`in_app_purchase` package):
+
+```dart
+VisionForgeX.pass.listen((e) async {
+  if (e.isPurchaseRequest) {
+    // sell e.productId with in_app_purchase; when the purchase succeeds:
+    await VisionForgeX.grantAdFree(e.hours);   // 0 = for good
+  } else {
+    setState(() => adFree = e.active);
+  }
+});
+```
+
+`VisionForgeX.showPassOffer()` opens the offer from a "Remove ads" button of your own; `isAdFree()` and `clearAdFree()`
+do what they say. Rewarded ads are never removed.
+
 ## Add it
 
 `pubspec.yaml`:
@@ -13,15 +33,15 @@ dependencies:
   visionforgex_flutter:
     git:
       url: https://github.com/VisionForgeX/visionforgex-flutter.git
-      ref: 1.0.1
+      ref: 1.1.0
 ```
 
-(Once the plugin is on pub.dev this becomes `visionforgex_flutter: ^1.0.1`.)
+(Once the plugin is on pub.dev this becomes `visionforgex_flutter: ^1.1.0`.)
 
 **iOS**: until the native SDK is on CocoaPods' catalogue, add this line inside `target 'Runner' do` in `ios/Podfile`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.3.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.4.0'
 ```
 
 **Google's SDK on Android**: the plugin runs on Google's GMA Next-Gen SDK (Google's preferred Android SDK; compileSdk 35
@@ -93,5 +113,5 @@ tool from your own code, or each impression counts twice. Needs the native SDKs 
 
 ## Status
 
-1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
+1.1.0 (on the native SDKs 1.4.0) adds the ad-free pass. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
 iOS on every push. Native ads are not in this version.

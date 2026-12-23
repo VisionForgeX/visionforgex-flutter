@@ -19,6 +19,7 @@ public class VisionForgeXPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
     public func onCancel(withArguments arguments: Any?) -> FlutterError? { sink = nil; return nil }
 
     private func emit(_ m: [String: Any]) { DispatchQueue.main.async { self.sink?(m) } }
+    func emitPass(_ m: [String: Any]) { emit(m) }
 
     /// Values the Flutter codec can carry.
     private func plain(_ v: Any) -> Any {
@@ -57,6 +58,13 @@ public class VisionForgeXPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         case "openAdInspector": if let vc = topViewController() { VisionForgeX.openAdInspector(from: vc) }; result(nil)
         case "settingsSource": result(VisionForgeX.settingsSource())
         case "flush": VisionForgeX.flush(); result(nil)
+        // the ad-free pass (SDK 1.4.0): the platform decides the offer; the app sells it and grants it
+        case "isAdFree": result(VisionForgeX.isAdFree)
+        case "adFreeUntil": result(VisionForgeX.adFreeUntil)
+        case "grantAdFree": VisionForgeX.grantAdFree(hours: (args["hours"] as? Int) ?? 0); result(nil)
+        case "clearAdFree": VisionForgeX.clearAdFree(); result(nil)
+        case "hasPassOffer": result(VisionForgeX.hasPassOffer)
+        case "showPassOffer": if let vc = topViewController() { result(VisionForgeX.showPassOffer(from: vc)) } else { result(false) }
         default: result(FlutterMethodNotImplemented)
         }
     }
@@ -96,6 +104,7 @@ public class VisionForgeXPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
             for (k, v) in e.details { d[k] = self?.plain(v) ?? "\(v)" }
             self?.emit(["kind": "event", "type": e.type, "placement": e.placement, "format": e.format.wire, "time": e.time, "details": d])
         }
+        VisionForgeX.passListener = PassRelay(self)
         VisionForgeX.revenueListener = { [weak self] r in
             self?.emit(["kind": "revenue", "placement": r.placement, "format": r.format.wire, "valueMicros": r.valueMicros, "currency": r.currency, "precision": r.precision, "source": r.source as Any])
         }
@@ -130,3 +139,12 @@ class BannerPlatformView: NSObject, FlutterPlatformView {
     init(placement: String) { banner = VfxBannerView(placement: placement); super.init() }
     func view() -> UIView { banner }
 }
+
+/// The ad-free pass's news, passed on to Dart as "pass" events.
+private final class PassRelay: VfxPassListener {
+    private weak var plugin: VisionForgeXPlugin?
+    init(_ p: VisionForgeXPlugin) { plugin = p }
+    func onPurchaseRequested(productId: String, hours: Int) { plugin?.emitPass(["kind": "pass", "event": "purchase", "productId": productId, "hours": hours]) }
+    func onPassChanged(active: Bool, untilMs: Int64) { plugin?.emitPass(["kind": "pass", "event": "changed", "active": active, "untilMs": untilMs]) }
+}
+

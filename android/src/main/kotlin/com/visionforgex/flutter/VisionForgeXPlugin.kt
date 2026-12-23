@@ -10,6 +10,7 @@ import com.visionforgex.ads.VfxFullScreen
 import com.visionforgex.ads.VfxInitListener
 import com.visionforgex.ads.VfxLogLevel
 import com.visionforgex.ads.VfxOptions
+import com.visionforgex.ads.VfxPassListener
 import com.visionforgex.ads.VfxShowListener
 import com.visionforgex.ads.VisionForgeX
 import io.flutter.embedding.engine.plugins.FlutterPlugin
@@ -82,6 +83,13 @@ class VisionForgeXPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
             "openAdInspector" -> { (activity ?: appContext)?.let { VisionForgeX.openAdInspector(it) }; result.success(null) }
             "settingsSource" -> result.success(VisionForgeX.settingsSource())
             "flush" -> { VisionForgeX.flush(); result.success(null) }
+            // the ad-free pass (SDK 1.4.0): the platform decides the offer; the app sells it and grants it
+            "isAdFree" -> result.success(VisionForgeX.isAdFree())
+            "adFreeUntil" -> result.success(VisionForgeX.adFreeUntil())
+            "grantAdFree" -> { VisionForgeX.grantAdFree(call.argument<Int>("hours") ?: 0); result.success(null) }
+            "clearAdFree" -> { VisionForgeX.clearAdFree(); result.success(null) }
+            "hasPassOffer" -> result.success(VisionForgeX.hasPassOffer())
+            "showPassOffer" -> { val a = activity; result.success(a != null && VisionForgeX.showPassOffer(a)) }
             else -> result.notImplemented()
         }
     }
@@ -108,6 +116,10 @@ class VisionForgeXPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
         VisionForgeX.setRevenueListener { placement, format, micros, currency, precision, source ->
             emit(mapOf("kind" to "revenue", "placement" to placement, "format" to format.wire, "valueMicros" to micros, "currency" to currency, "precision" to precision, "source" to source))
         }
+        VisionForgeX.setPassListener(object : VfxPassListener {
+            override fun onPurchaseRequested(productId: String, hours: Int) { emit(mapOf("kind" to "pass", "event" to "purchase", "productId" to productId, "hours" to hours)) }
+            override fun onPassChanged(active: Boolean, untilMs: Long) { emit(mapOf("kind" to "pass", "event" to "changed", "active" to active, "untilMs" to untilMs)) }
+        })
         var answered = false
         val ctx: Context = activity ?: appContext ?: run { result.error("no_context", "The plugin is not attached to an app yet.", null); return }
         VisionForgeX.initialize(ctx, key, b.build(), VfxInitListener { st ->
