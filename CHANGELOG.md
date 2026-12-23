@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (23 Dec 2026)
 On the native SDKs **1.4.0** (Android 1.4.0 from JitPack; iOS pod `VisionForgeX` 1.4.0: the podspec needs `~> 1.4`, so
 the app's Podfile line moves to `:tag => '1.4.0'`). Adds **the ad-free pass**: `isAdFree()`, `adFreeUntil()`,
 `grantAdFree(hours)`, `clearAdFree()`, `hasPassOffer()`, `showPassOffer()` and the `pass` stream (`VfxPassEvent`: a
