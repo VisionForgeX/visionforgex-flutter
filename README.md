@@ -4,26 +4,6 @@ Ads for Flutter apps monetized with [VisionForgeX](https://apps.visionforgex.com
 Exchange) through your VisionForgeX account. A thin plugin over the native VisionForgeX SDKs; **every decision**
 (pacing, floors, refresh, preloading, consent, experiments) is made on the platform and changes without an app update.
 
-## The ad-free pass (1.1.0)
-
-When VisionForgeX switches it on for the app, users are offered a break from ads: watch a short video, or buy "remove
-ads". The offer, its timing and words come from VisionForgeX. Buying needs the app's own billing (for example the
-`in_app_purchase` package):
-
-```dart
-VisionForgeX.pass.listen((e) async {
-  if (e.isPurchaseRequest) {
-    // sell e.productId with in_app_purchase; when the purchase succeeds:
-    await VisionForgeX.grantAdFree(e.hours);   // 0 = for good
-  } else {
-    setState(() => adFree = e.active);
-  }
-});
-```
-
-`VisionForgeX.showPassOffer()` opens the offer from a "Remove ads" button of your own; `isAdFree()` and `clearAdFree()`
-do what they say. Rewarded ads are never removed.
-
 ## Add it
 
 `pubspec.yaml`:
@@ -110,6 +90,26 @@ runs, with no Dart to write: **AppsFlyer** 6.15 or newer (its Flutter plugin `ap
 plugin `adjust_sdk`). Add and start that tool as its own guide says; VisionForgeX finds it in the app and never starts or
 sets it up. Not in the app: nothing is sent. Demo ads are never sent. Don't also send `VisionForgeX.revenue` to the same
 tool from your own code, or each impression counts twice. Needs the native SDKs 1.3.0, which this plugin uses from 1.0.1.
+
+## The ad-free pass (1.1.0)
+
+When VisionForgeX switches it on for the app, users are offered a break from ads: watch a short video, or buy "remove
+ads". The offer, its timing and words come from VisionForgeX. Buying needs the app's own billing (for example the
+`in_app_purchase` package):
+
+```dart
+VisionForgeX.pass.listen((e) async {
+  if (e.isPurchaseRequest) {
+    // sell e.productId with in_app_purchase; when the purchase succeeds:
+    await VisionForgeX.grantAdFree(e.hours);   // 0 = for good
+  } else {
+    setState(() => adFree = e.active);
+  }
+});
+```
+
+`VisionForgeX.showPassOffer()` opens the offer from a "Remove ads" button of your own; `isAdFree()` and `clearAdFree()`
+do what they say. Rewarded ads are never removed.
 
 ## Status
 
