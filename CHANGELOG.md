@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## 1.3.0 (24 Dec 2026)
 On the native SDKs **1.6.0** (Android 1.6.0 from JitPack; iOS pod `VisionForgeX` 1.6.0, the podspec now needs `~> 1.6`, so
 the app's Podfile line moves to `:tag => '1.6.0'`). Adds **lifetime value**: `setTrafficSource(source, [campaign])` tells
 VisionForgeX where an install came from; the native SDKs send the app's install time too. Nothing changes until
