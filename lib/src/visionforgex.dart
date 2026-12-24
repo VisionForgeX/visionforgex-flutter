@@ -67,6 +67,13 @@ class VisionForgeX {
   /// Keys: lowercase letters, digits and _, at most 20; "vfx_" is ours. Null removes it.
   static Future<void> setKeyValue(String key, String? value) => _channel.invokeMethod<void>('setKeyValue', {'key': key, 'value': value});
 
+  /// Rewarded ad verification: the app's own ID for the player (and, optionally, its own data, up to 256 characters),
+  /// which Google sends back with every verified reward so the game's server knows whom to reward. Used only when
+  /// VisionForgeX has rewarded ad verification on for the app; call it at sign-in, and with null at sign-out. Never an
+  /// email address or anything personal: an ID of your own.
+  static Future<void> setRewardUser(String? userId, [String? customData]) =>
+      _channel.invokeMethod<void>('setRewardUser', {'userId': userId, 'customData': customData});
+
   /// Whether the app must offer a "Privacy options" button (users in the EEA, UK, Switzerland, some US states).
   static Future<bool> isPrivacyOptionsRequired() async => (await _channel.invokeMethod<bool>('isPrivacyOptionsRequired')) ?? false;
 

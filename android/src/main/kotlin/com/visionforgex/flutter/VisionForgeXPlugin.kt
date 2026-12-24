@@ -74,6 +74,7 @@ class VisionForgeXPlugin : FlutterPlugin, ActivityAware, MethodChannel.MethodCal
             "show" -> show(call, result)
             "preloadAll" -> { VisionForgeX.preloadAll(); result.success(null) }
             "setKeyValue" -> { VisionForgeX.setKeyValue(call.argument<String>("key") ?: "", call.argument<String>("value")); result.success(null) }
+            "setRewardUser" -> { VisionForgeX.setRewardUser(call.argument<String>("userId"), call.argument<String>("customData")); result.success(null) }
             "isPrivacyOptionsRequired" -> result.success(VisionForgeX.isPrivacyOptionsRequired())
             "showPrivacyOptions" -> {
                 val a = activity

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+On the native SDKs **1.5.0** (Android 1.5.0 from JitPack; iOS pod `VisionForgeX` 1.5.0, the podspec now needs `~> 1.5`, so
+the app's Podfile line moves to `:tag => '1.5.0'`). Adds **rewarded ad verification**: `setRewardUser(userId, [customData])`
+names the player for Google's server-side verification; VisionForgeX passes each verified reward on to the game's
+server, signed. Nothing changes until VisionForgeX switches it on for the app.
+
 ## 1.1.0 (23 Dec 2026)
 On the native SDKs **1.4.0** (Android 1.4.0 from JitPack; iOS pod `VisionForgeX` 1.4.1: the podspec needs `~> 1.4, >= 1.4.1`,
 so the app's Podfile line moves to `:tag => '1.4.1'`). Adds **the ad-free pass**: `isAdFree()`, `adFreeUntil()`,
