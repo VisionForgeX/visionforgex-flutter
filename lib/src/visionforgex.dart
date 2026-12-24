@@ -74,6 +74,13 @@ class VisionForgeX {
   static Future<void> setRewardUser(String? userId, [String? customData]) =>
       _channel.invokeMethod<void>('setRewardUser', {'userId': userId, 'customData': customData});
 
+  /// Lifetime value: where this install came from, when the app knows it (e.g. 'meta' and the campaign's name, from its
+  /// AppsFlyer or Adjust attribution). Kept on the device; sent only when VisionForgeX has lifetime value on for the
+  /// app. On Android, without it, Google Play's install referrer is used when the app has Google's Install Referrer
+  /// library. Null removes it.
+  static Future<void> setTrafficSource(String? source, [String? campaign]) =>
+      _channel.invokeMethod<void>('setTrafficSource', {'source': source, 'campaign': campaign});
+
   /// Whether the app must offer a "Privacy options" button (users in the EEA, UK, Switzerland, some US states).
   static Future<bool> isPrivacyOptionsRequired() async => (await _channel.invokeMethod<bool>('isPrivacyOptionsRequired')) ?? false;
 

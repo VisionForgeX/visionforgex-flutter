@@ -21,7 +21,7 @@ dependencies:
 **iOS**: until the native SDK is on CocoaPods' catalogue, add this line inside `target 'Runner' do` in `ios/Podfile`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.5.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.6.0'
 ```
 
 **Google's SDK on Android**: the plugin runs on Google's GMA Next-Gen SDK (Google's preferred Android SDK; compileSdk 35
@@ -124,7 +124,19 @@ await VisionForgeX.setRewardUser(null);                    // on sign-out
 Keep rewarding in `onReward` at once, as before. Nothing changes until it is switched on for the app on
 apps.visionforgex.com, where its page shows the address to give Ad Manager and how your server checks the signature.
 
+## Lifetime value (1.3.0)
+
+VisionForgeX shows what a new user is worth from ads, day by day after install, by country, app version and traffic
+source. To know each install's source, pass what your attribution tool found:
+
+```dart
+await VisionForgeX.setTrafficSource('meta', 'summer_sale');   // e.g. from AppsFlyer's or Adjust's attribution
+```
+
+On Android the SDK otherwise reads Google Play's install referrer, when the app has Google's Install Referrer library.
+It starts once lifetime value is switched on for the app on apps.visionforgex.com.
+
 ## Status
 
-1.2.0 (on the native SDKs 1.5.0) adds rewarded ad verification (`setRewardUser`). 1.1.0 (on the native SDKs 1.4.0) adds the ad-free pass. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
+1.3.0 (on the native SDKs 1.6.0) adds lifetime value (`setTrafficSource`). 1.2.0 (on the native SDKs 1.5.0) adds rewarded ad verification (`setRewardUser`). 1.1.0 (on the native SDKs 1.4.0) adds the ad-free pass. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
 iOS on every push. Native ads are not in this version.
