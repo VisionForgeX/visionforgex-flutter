@@ -91,8 +91,12 @@ void main() {
     expect(await VisionForgeX.isReady(), isTrue);
     await VisionForgeX.setKeyValue('level', '12');
     await VisionForgeX.setMuted(true);
-    expect(calls.map((c) => c.method), ['isReady', 'setKeyValue', 'setMuted']);
+    await VisionForgeX.setRewardUser('player-42', 'level=7');
+    await VisionForgeX.setRewardUser(null);
+    expect(calls.map((c) => c.method), ['isReady', 'setKeyValue', 'setMuted', 'setRewardUser', 'setRewardUser']);
     expect((calls[1].arguments as Map)['key'], 'level');
+    expect(calls[3].arguments, {'userId': 'player-42', 'customData': 'level=7'});
+    expect(calls[4].arguments, {'userId': null, 'customData': null});
   });
 
   test('the ad-free pass: its calls, and a purchase request and a change come through typed', () async {
