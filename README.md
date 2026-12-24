@@ -21,7 +21,7 @@ dependencies:
 **iOS**: until the native SDK is on CocoaPods' catalogue, add this line inside `target 'Runner' do` in `ios/Podfile`:
 
 ```ruby
-pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.7.0'
+pod 'VisionForgeX', :git => 'https://github.com/VisionForgeX/visionforgex-ios-sdk.git', :tag => '1.7.1'
 ```
 
 **Google's SDK on Android**: the plugin runs on Google's GMA Next-Gen SDK (Google's preferred Android SDK; compileSdk 35
