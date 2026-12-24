@@ -51,6 +51,7 @@ public class VisionForgeXPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
         case "show": show(args, result)
         case "preloadAll": VisionForgeX.preloadAll(); result(nil)
         case "setKeyValue": VisionForgeX.setKeyValue((args["key"] as? String) ?? "", args["value"] as? String); result(nil)
+        case "setTrafficSource": VisionForgeX.setTrafficSource(args["source"] as? String, args["campaign"] as? String); result(nil)
         case "setRewardUser": VisionForgeX.setRewardUser(args["userId"] as? String, args["customData"] as? String); result(nil)
         case "isPrivacyOptionsRequired": result(VisionForgeX.isPrivacyOptionsRequired)
         case "showPrivacyOptions":

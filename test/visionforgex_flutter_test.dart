@@ -93,7 +93,9 @@ void main() {
     await VisionForgeX.setMuted(true);
     await VisionForgeX.setRewardUser('player-42', 'level=7');
     await VisionForgeX.setRewardUser(null);
-    expect(calls.map((c) => c.method), ['isReady', 'setKeyValue', 'setMuted', 'setRewardUser', 'setRewardUser']);
+    await VisionForgeX.setTrafficSource('meta', 'summer_sale');
+    expect(calls.map((c) => c.method), ['isReady', 'setKeyValue', 'setMuted', 'setRewardUser', 'setRewardUser', 'setTrafficSource']);
+    expect(calls[5].arguments, {'source': 'meta', 'campaign': 'summer_sale'});
     expect((calls[1].arguments as Map)['key'], 'level');
     expect(calls[3].arguments, {'userId': 'player-42', 'customData': 'level=7'});
     expect(calls[4].arguments, {'userId': null, 'customData': null});
