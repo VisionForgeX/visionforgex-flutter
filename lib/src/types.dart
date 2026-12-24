@@ -150,3 +150,30 @@ class VfxRevenue {
         source: m['source'] as String?,
       );
 }
+
+/// The ad-free pass's news ([VisionForgeX.pass]).
+class VfxPassEvent {
+  const VfxPassEvent({required this.kind, this.productId = '', this.hours = 0, this.active = false, this.untilMs = 0});
+
+  /// `purchase`: the user chose to buy: sell [productId] with the app's own billing, then call
+  /// `VisionForgeX.grantAdFree(hours)`. `changed`: the pass started, grew or ended ([active], [untilMs]).
+  final String kind;
+  final String productId;
+  final int hours;
+  final bool active;
+  final int untilMs;
+
+  bool get isPurchaseRequest => kind == 'purchase';
+
+  static VfxPassEvent fromMap(Map<Object?, Object?> m) => VfxPassEvent(
+        kind: (m['event'] as String?) ?? '',
+        productId: (m['productId'] as String?) ?? '',
+        hours: (m['hours'] as num?)?.toInt() ?? 0,
+        active: m['active'] == true,
+        untilMs: (m['untilMs'] as num?)?.toInt() ?? 0,
+      );
+
+  @override
+  String toString() => isPurchaseRequest ? 'pass purchase $productId ($hours h)' : 'pass ${active ? 'until $untilMs' : 'ended'}';
+}
+

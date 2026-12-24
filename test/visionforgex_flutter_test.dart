@@ -95,6 +95,31 @@ void main() {
     expect((calls[1].arguments as Map)['key'], 'level');
   });
 
+  test('the ad-free pass: its calls, and a purchase request and a change come through typed', () async {
+    answer = (c) => {'ready': true, 'reason': '', 'fromCache': false, 'isAdFree': true, 'adFreeUntil': 1800000000000, 'hasPassOffer': false, 'showPassOffer': true}[c.method] ?? {'ready': true, 'reason': '', 'fromCache': false};
+    await VisionForgeX.initialize('k');
+    calls.clear();
+    expect(await VisionForgeX.isAdFree(), isTrue);
+    expect(await VisionForgeX.adFreeUntil(), 1800000000000);
+    expect(await VisionForgeX.hasPassOffer(), isFalse);
+    expect(await VisionForgeX.showPassOffer(), isTrue);
+    await VisionForgeX.grantAdFree(168);
+    await VisionForgeX.clearAdFree();
+    expect(calls.map((c) => c.method), ['isAdFree', 'adFreeUntil', 'hasPassOffer', 'showPassOffer', 'grantAdFree', 'clearAdFree']);
+    expect((calls[4].arguments as Map)['hours'], 168);
+    final got = VisionForgeX.pass.take(2).toList();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    sink?.success({'kind': 'pass', 'event': 'purchase', 'productId': 'remove_ads_week', 'hours': 168});
+    sink?.success({'kind': 'pass', 'event': 'changed', 'active': true, 'untilMs': 1800000000000});
+    final l = await got;
+    expect(l[0].isPurchaseRequest, isTrue);
+    expect(l[0].productId, 'remove_ads_week');
+    expect(l[0].hours, 168);
+    expect(l[1].kind, 'changed');
+    expect(l[1].active, isTrue);
+    expect(l[1].untilMs, 1800000000000);
+  });
+
   test('formats read from the wire', () {
     expect(VfxFormat.fromWire('rewarded_interstitial'), VfxFormat.rewardedInterstitial);
     expect(VfxFormat.fromWire('video'), isNull);

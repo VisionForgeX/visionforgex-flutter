@@ -20,7 +20,7 @@ class VisionForgeX {
   VisionForgeX._();
 
   /// This plugin's version.
-  static const String version = '1.0.1';
+  static const String version = '1.1.0';
 
   static MethodChannel _channel = const MethodChannel(_channelName);
   static EventChannel _events = const EventChannel(_eventsName);
@@ -90,6 +90,31 @@ class VisionForgeX {
 
   /// What each impression earned, for the app's own analytics.
   static Stream<VfxRevenue> get revenue => _all.where((e) => e['kind'] == 'revenue').map(VfxRevenue.fromMap);
+
+  // ---- the ad-free pass (SDK 1.4.0) ----
+
+  /// True while the user has an ad-free pass: the formats VisionForgeX chose stop (rewarded never).
+  static Future<bool> isAdFree() async => (await _channel.invokeMethod<bool>('isAdFree')) ?? false;
+
+  /// When the pass ends (milliseconds since 1970); a very large number for good, 0 when there is none.
+  static Future<int> adFreeUntil() async => (await _channel.invokeMethod<int>('adFreeUntil')) ?? 0;
+
+  /// Starts the pass, or makes it longer: call it when the app's purchase of the pass succeeded (the product a
+  /// [VfxPassEvent] of kind purchase named), with its hours; 0 = for good.
+  static Future<void> grantAdFree(int hours) => _channel.invokeMethod<void>('grantAdFree', {'hours': hours});
+
+  /// Ends the pass now (a refunded purchase, for example).
+  static Future<void> clearAdFree() => _channel.invokeMethod<void>('clearAdFree');
+
+  /// True when VisionForgeX offers a pass in this app now and the user has none.
+  static Future<bool> hasPassOffer() async => (await _channel.invokeMethod<bool>('hasPassOffer')) ?? false;
+
+  /// Shows the offer now, from the app's own "Remove ads" button. False when there is nothing to offer.
+  static Future<bool> showPassOffer() async => (await _channel.invokeMethod<bool>('showPassOffer')) ?? false;
+
+  /// The pass's news: the user chose to buy (sell [VfxPassEvent.productId], then call [grantAdFree]), or the pass
+  /// started or ended.
+  static Stream<VfxPassEvent> get pass => _all.where((e) => e['kind'] == 'pass').map(VfxPassEvent.fromMap);
 
   static int _nextShowId() => ++_showId;
   static Stream<Map<Object?, Object?>> _showEvents(int id) => _all.where((e) => e['kind'] == 'show' && e['id'] == id);
