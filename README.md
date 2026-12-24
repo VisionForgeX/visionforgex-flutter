@@ -138,5 +138,5 @@ It starts once lifetime value is switched on for the app on apps.visionforgex.co
 
 ## Status
 
-1.3.1 (on the native SDKs 1.7.0) lets VisionForgeX ask Prebid bidders for rewarded, rewarded interstitial and app open ads too; nothing to change in your code. 1.3.0 (on the native SDKs 1.6.0) adds lifetime value (`setTrafficSource`). 1.2.0 (on the native SDKs 1.5.0) adds rewarded ad verification (`setRewardUser`). 1.1.0 (on the native SDKs 1.4.0) adds the ad-free pass. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
+1.3.1 (on the native SDKs 1.7: Android 1.7.0, iOS 1.7.1) lets VisionForgeX ask Prebid bidders for rewarded, rewarded interstitial and app open ads too; nothing to change in your code. 1.3.0 (on the native SDKs 1.6.0) adds lifetime value (`setTrafficSource`). 1.2.0 (on the native SDKs 1.5.0) adds rewarded ad verification (`setRewardUser`). 1.1.0 (on the native SDKs 1.4.0) adds the ad-free pass. 1.0.1 (on the native SDKs 1.3.0) is released on GitHub. Its Dart layer is tested and CI builds the example for Android and
 iOS on every push. Native ads are not in this version.
